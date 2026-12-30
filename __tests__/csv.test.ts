@@ -28,3 +28,30 @@ describe('csv', () => {
   });
   it('parses quoted newlines', () => expect(parseCsvRows('a,"b\nc"\n')).toEqual([['a', 'b\nc']]));
 });
+
+describe('csv with the extra fields', () => {
+  it('round trips every new field and tags', () => {
+    const car = makeCar({ id: 'x1', name: 'Corolla', colour: 'Silver', make: 'Toyota', model: 'Corolla', modelYear: 1989, line: 'Matchbox', vehicleType: 'car', condition: 'loose', dateAcquired: '2026-02-03', price: '3.50', tags: ['jdm', 'daily, driver'], dateAdded: '2026-02-04' });
+    const back = fromCsv(toCsv([car])).cars[0];
+    expect(back).toMatchObject({ make: 'Toyota', model: 'Corolla', modelYear: '1989', line: 'Matchbox', vehicleType: 'car', condition: 'loose', dateAcquired: '2026-02-03', price: '3.50', dateAdded: '2026-02-04' });
+    expect(back.tags).toEqual(['jdm', 'daily', 'driver']);
+  });
+  it('the collections column round trips the manual collection names', () => {
+    const car = makeCar({ id: 'x1', name: 'Corolla' });
+    const csv = toCsv([car], new Map([['x1', ['Japanese Cars', 'Silver; odd']]]));
+    expect(csv.split('\r\n')[0].endsWith(',dateAdded,collections')).toBe(true);
+    expect([...fromCsv(csv).memberships.entries()]).toEqual([['x1', ['Japanese Cars', 'Silver', 'odd']]]);
+  });
+  it('line, type and condition ignore case on the way in', () => {
+    expect(makeCar({ name: 'x', line: 'MATCHBOX', vehicleType: 'Truck', condition: 'LOOSE' })).toMatchObject({ line: 'Matchbox', vehicleType: 'truck', condition: 'loose' });
+  });
+  it('an old CSV without the new columns still imports, with empty new fields', () => {
+    const old = 'id,name,series,year,toyNumber,barcode,colour,treasureHunt,status,quantity,notes\r\nc1,Twin Mill,S,2024,HCT05,,Orange,none,owned,2,hi\r\n';
+    const car = fromCsv(old).cars[0];
+    expect(car).toMatchObject({ id: 'c1', name: 'Twin Mill', quantity: 2, make: '', model: '', modelYear: '', line: 'Hot Wheels', vehicleType: 'car', condition: '', tags: [] });
+  });
+  it('unknown line, type and condition fall back to the defaults; free text is kept as typed (same as the web app)', () => {
+    const car = makeCar({ name: 'x', line: 'nope', vehicleType: 'boat', condition: 'mint', dateAcquired: 'yesterday', price: 'abc', modelYear: '19x89' });
+    expect(car).toMatchObject({ line: 'Hot Wheels', vehicleType: 'car', condition: '', dateAcquired: 'yesterday', price: 'abc', modelYear: '19x89' });
+  });
+});

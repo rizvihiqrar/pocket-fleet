@@ -10,6 +10,9 @@ import type { Nav, Route, Tab } from './src/nav';
 import { ScanScreen } from './src/screens/ScanScreen';
 import { LibraryScreen } from './src/screens/LibraryScreen';
 import { WishlistScreen } from './src/screens/WishlistScreen';
+import { CollectionsScreen } from './src/screens/CollectionsScreen';
+import { CollectionDetailScreen } from './src/screens/CollectionDetailScreen';
+import { CollectionFormScreen } from './src/screens/CollectionFormScreen';
 import { MoreScreen } from './src/screens/MoreScreen';
 import { DetailScreen } from './src/screens/DetailScreen';
 import { AddScreen } from './src/screens/AddScreen';
@@ -20,6 +23,7 @@ import { BackupScreen } from './src/screens/BackupScreen';
 const TABS: { key: Tab; label: string; icon: string }[] = [
   { key: 'scan', label: 'Scan', icon: '\u25A3' },
   { key: 'library', label: 'Library', icon: '\u25A6' },
+  { key: 'collections', label: 'Collections', icon: '\u25A4' },
   { key: 'wishlist', label: 'Wishlist', icon: '\u2605' },
   { key: 'more', label: 'More', icon: '\u2630' },
 ];
@@ -41,12 +45,14 @@ function Shell() {
       case 'detail': body = <DetailScreen key={route.id} id={route.id} nav={nav} />; break;
       case 'add': body = <AddScreen nav={nav} initial={route.initial} editId={route.editId} />; break;
       case 'labels': body = <LabelsScreen nav={nav} by={route.by} value={route.value} />; break;
+      case 'collection': body = <CollectionDetailScreen key={route.id} id={route.id} nav={nav} />; break;
+      case 'collectionForm': body = <CollectionFormScreen nav={nav} editId={route.editId} preset={route.preset} />; break;
       case 'stats': body = <StatsScreen nav={nav} />; break;
       case 'backup': body = <BackupScreen nav={nav} />; break;
       default: body = null;
     }
   } else {
-    body = tab === 'scan' ? <ScanScreen nav={nav} /> : tab === 'library' ? <LibraryScreen nav={nav} /> : tab === 'wishlist' ? <WishlistScreen nav={nav} /> : <MoreScreen nav={nav} />;
+    body = tab === 'scan' ? <ScanScreen nav={nav} /> : tab === 'library' ? <LibraryScreen nav={nav} /> : tab === 'collections' ? <CollectionsScreen nav={nav} /> : tab === 'wishlist' ? <WishlistScreen nav={nav} /> : <MoreScreen nav={nav} />;
   }
 
   return (

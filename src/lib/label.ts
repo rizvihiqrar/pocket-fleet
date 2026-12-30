@@ -1,5 +1,5 @@
 // Per-car QR labels. The code holds a stable library id plus a short check, so a damaged or
-// altered code is rejected instead of matching the wrong car. Same format as the web keeper.
+// altered code is rejected instead of matching the wrong car. Same format as the web version.
 import type { Car } from './types';
 
 const PREFIX = 'hwk:';
@@ -40,7 +40,7 @@ export function labelSheetHtml(cars: Car[], qrSvgFor: (payload: string) => strin
   const cells = cars
     .map((c) => `<div class="l"><div class="q">${qrSvgFor(labelPayload(c.id))}</div><div class="t"><b>${esc(c.name)}</b><br>${esc(c.series || 'No Series')}<br><small>${esc(c.id)}</small></div></div>`)
     .join('');
-  return `<!doctype html><html><head><meta charset="utf-8"><title>Hot Wheels Labels</title><style>
+  return `<!doctype html><html><head><meta charset="utf-8"><title>Pocket Fleet Labels</title><style>
 body{font-family:Roboto,Arial,sans-serif;margin:12px}
 .g{display:flex;flex-wrap:wrap;gap:6px}
 .l{width:2.4in;height:1in;border:1px dashed #999;padding:4px;display:flex;gap:6px;align-items:center;box-sizing:border-box;page-break-inside:avoid}

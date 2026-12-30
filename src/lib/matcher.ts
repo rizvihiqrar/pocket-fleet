@@ -39,7 +39,7 @@ export function matchCode(text: string, cars: Car[]): MatchResult {
     const p = parseLabel(raw);
     if (!p.ok) return notSure('This label looks damaged or altered, so it is not trusted.');
     const car = cars.find((c) => c.id === p.id);
-    return car ? match(car, 'label', 'Matched by its Keeper QR label.') : notSure('This is a Keeper label, but no car in this library has that id.');
+    return car ? match(car, 'label', 'Matched by its Pocket Fleet label.') : notSure('This is a Pocket Fleet label, but no car in this library has that id.');
   }
   const key = barcodeKey(raw);
   if (key.length === 12) {
@@ -48,7 +48,7 @@ export function matchCode(text: string, cars: Car[]): MatchResult {
     if (pool.length > 1) return notSure('Several cars share this package barcode. Pick the right one.', pool);
     return notSure('This barcode is not in your library yet.');
   }
-  return notSure('Not a Keeper label or a package barcode.');
+  return notSure('Not a Pocket Fleet label or a package barcode.');
 }
 
 // Typed text: toy number first, then name. Never auto-picks from a name alone.

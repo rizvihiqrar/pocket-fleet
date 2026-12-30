@@ -1,10 +1,11 @@
 import type { Car } from '../lib/types';
+import { makeCar } from '../lib/library';
 
 // Sample entries, add your own. Real model names; series, toy numbers, years and barcodes are
 // illustrative sample values, not checked against real cards. Not affiliated with Mattel.
-export const CATALOGUE_NOTE = 'Sample entries, add your own. Not affiliated with Mattel.';
+export const CATALOGUE_NOTE = 'Sample entries, add your own. Works with Hot Wheels, Matchbox and other 1:64 brands. Not affiliated with Mattel.';
 
-export const STARTER_CARS: Car[] = [
+const RAW = [
   {
     "id": "sample-01",
     "name": "Twin Mill",
@@ -16,7 +17,17 @@ export const STARTER_CARS: Car[] = [
     "treasureHunt": "none",
     "status": "none",
     "quantity": 0,
-    "notes": "Sample entry, add your own"
+    "notes": "Sample entry, add your own",
+    "make": "",
+    "model": "",
+    "modelYear": "",
+    "line": "hot-wheels",
+    "vehicleType": "car",
+    "condition": "",
+    "dateAcquired": "",
+    "price": "",
+    "tags": [],
+    "added": "2026-01-01"
   },
   {
     "id": "sample-02",
@@ -29,7 +40,17 @@ export const STARTER_CARS: Car[] = [
     "treasureHunt": "none",
     "status": "none",
     "quantity": 0,
-    "notes": "Sample entry, add your own"
+    "notes": "Sample entry, add your own",
+    "make": "",
+    "model": "",
+    "modelYear": "",
+    "line": "hot-wheels",
+    "vehicleType": "car",
+    "condition": "",
+    "dateAcquired": "",
+    "price": "",
+    "tags": [],
+    "added": "2026-01-01"
   },
   {
     "id": "sample-03",
@@ -42,7 +63,17 @@ export const STARTER_CARS: Car[] = [
     "treasureHunt": "none",
     "status": "none",
     "quantity": 0,
-    "notes": "Sample entry, add your own"
+    "notes": "Sample entry, add your own",
+    "make": "",
+    "model": "",
+    "modelYear": "",
+    "line": "hot-wheels",
+    "vehicleType": "car",
+    "condition": "",
+    "dateAcquired": "",
+    "price": "",
+    "tags": [],
+    "added": "2026-01-01"
   },
   {
     "id": "sample-04",
@@ -55,7 +86,17 @@ export const STARTER_CARS: Car[] = [
     "treasureHunt": "none",
     "status": "none",
     "quantity": 0,
-    "notes": "Sample entry, add your own"
+    "notes": "Sample entry, add your own",
+    "make": "",
+    "model": "",
+    "modelYear": "",
+    "line": "hot-wheels",
+    "vehicleType": "car",
+    "condition": "",
+    "dateAcquired": "",
+    "price": "",
+    "tags": [],
+    "added": "2026-01-01"
   },
   {
     "id": "sample-05",
@@ -68,7 +109,17 @@ export const STARTER_CARS: Car[] = [
     "treasureHunt": "none",
     "status": "none",
     "quantity": 0,
-    "notes": "Sample entry, add your own"
+    "notes": "Sample entry, add your own",
+    "make": "",
+    "model": "",
+    "modelYear": "",
+    "line": "hot-wheels",
+    "vehicleType": "car",
+    "condition": "",
+    "dateAcquired": "",
+    "price": "",
+    "tags": [],
+    "added": "2026-01-01"
   },
   {
     "id": "sample-06",
@@ -81,7 +132,17 @@ export const STARTER_CARS: Car[] = [
     "treasureHunt": "none",
     "status": "none",
     "quantity": 0,
-    "notes": "Sample entry, add your own"
+    "notes": "Sample entry, add your own",
+    "make": "",
+    "model": "",
+    "modelYear": "",
+    "line": "hot-wheels",
+    "vehicleType": "car",
+    "condition": "",
+    "dateAcquired": "",
+    "price": "",
+    "tags": [],
+    "added": "2026-01-01"
   },
   {
     "id": "sample-07",
@@ -94,7 +155,17 @@ export const STARTER_CARS: Car[] = [
     "treasureHunt": "none",
     "status": "none",
     "quantity": 0,
-    "notes": "Sample entry, add your own"
+    "notes": "Sample entry, add your own",
+    "make": "Chevrolet",
+    "model": "Camaro",
+    "modelYear": "1967",
+    "line": "hot-wheels",
+    "vehicleType": "car",
+    "condition": "",
+    "dateAcquired": "",
+    "price": "",
+    "tags": [],
+    "added": "2026-01-01"
   },
   {
     "id": "sample-08",
@@ -107,7 +178,17 @@ export const STARTER_CARS: Car[] = [
     "treasureHunt": "none",
     "status": "none",
     "quantity": 0,
-    "notes": "Sample entry, add your own"
+    "notes": "Sample entry, add your own",
+    "make": "Chevrolet",
+    "model": "Bel Air",
+    "modelYear": "1955",
+    "line": "hot-wheels",
+    "vehicleType": "car",
+    "condition": "",
+    "dateAcquired": "",
+    "price": "",
+    "tags": [],
+    "added": "2026-01-01"
   },
   {
     "id": "sample-09",
@@ -120,7 +201,17 @@ export const STARTER_CARS: Car[] = [
     "treasureHunt": "none",
     "status": "none",
     "quantity": 0,
-    "notes": "Sample entry, add your own"
+    "notes": "Sample entry, add your own",
+    "make": "Nissan",
+    "model": "Skyline GT-R",
+    "modelYear": "1999",
+    "line": "hot-wheels",
+    "vehicleType": "car",
+    "condition": "",
+    "dateAcquired": "",
+    "price": "",
+    "tags": [],
+    "added": "2026-01-01"
   },
   {
     "id": "sample-10",
@@ -133,7 +224,17 @@ export const STARTER_CARS: Car[] = [
     "treasureHunt": "none",
     "status": "none",
     "quantity": 0,
-    "notes": "Sample entry, add your own"
+    "notes": "Sample entry, add your own",
+    "make": "Volkswagen",
+    "model": "Beetle",
+    "modelYear": "",
+    "line": "hot-wheels",
+    "vehicleType": "car",
+    "condition": "",
+    "dateAcquired": "",
+    "price": "",
+    "tags": [],
+    "added": "2026-01-01"
   },
   {
     "id": "sample-11",
@@ -146,7 +247,17 @@ export const STARTER_CARS: Car[] = [
     "treasureHunt": "none",
     "status": "none",
     "quantity": 0,
-    "notes": "Sample entry, add your own"
+    "notes": "Sample entry, add your own",
+    "make": "Datsun",
+    "model": "510",
+    "modelYear": "1971",
+    "line": "hot-wheels",
+    "vehicleType": "car",
+    "condition": "",
+    "dateAcquired": "",
+    "price": "",
+    "tags": [],
+    "added": "2026-01-01"
   },
   {
     "id": "sample-12",
@@ -159,7 +270,17 @@ export const STARTER_CARS: Car[] = [
     "treasureHunt": "none",
     "status": "none",
     "quantity": 0,
-    "notes": "Sample entry, add your own"
+    "notes": "Sample entry, add your own",
+    "make": "Mazda",
+    "model": "RX-7",
+    "modelYear": "",
+    "line": "hot-wheels",
+    "vehicleType": "car",
+    "condition": "",
+    "dateAcquired": "",
+    "price": "",
+    "tags": [],
+    "added": "2026-01-01"
   },
   {
     "id": "sample-13",
@@ -172,7 +293,17 @@ export const STARTER_CARS: Car[] = [
     "treasureHunt": "none",
     "status": "none",
     "quantity": 0,
-    "notes": "Sample entry, add your own"
+    "notes": "Sample entry, add your own",
+    "make": "Porsche",
+    "model": "911 GT3",
+    "modelYear": "",
+    "line": "hot-wheels",
+    "vehicleType": "car",
+    "condition": "",
+    "dateAcquired": "",
+    "price": "",
+    "tags": [],
+    "added": "2026-01-01"
   },
   {
     "id": "sample-14",
@@ -185,7 +316,17 @@ export const STARTER_CARS: Car[] = [
     "treasureHunt": "none",
     "status": "none",
     "quantity": 0,
-    "notes": "Sample entry, add your own"
+    "notes": "Sample entry, add your own",
+    "make": "Lamborghini",
+    "model": "Countach",
+    "modelYear": "",
+    "line": "hot-wheels",
+    "vehicleType": "car",
+    "condition": "",
+    "dateAcquired": "",
+    "price": "",
+    "tags": [],
+    "added": "2026-01-01"
   },
   {
     "id": "sample-15",
@@ -198,7 +339,17 @@ export const STARTER_CARS: Car[] = [
     "treasureHunt": "none",
     "status": "none",
     "quantity": 0,
-    "notes": "Sample entry, add your own"
+    "notes": "Sample entry, add your own",
+    "make": "Ford",
+    "model": "Mustang",
+    "modelYear": "",
+    "line": "hot-wheels",
+    "vehicleType": "car",
+    "condition": "",
+    "dateAcquired": "",
+    "price": "",
+    "tags": [],
+    "added": "2026-01-01"
   },
   {
     "id": "sample-16",
@@ -211,7 +362,17 @@ export const STARTER_CARS: Car[] = [
     "treasureHunt": "none",
     "status": "none",
     "quantity": 0,
-    "notes": "Sample entry, add your own"
+    "notes": "Sample entry, add your own",
+    "make": "Honda",
+    "model": "Civic Si",
+    "modelYear": "",
+    "line": "hot-wheels",
+    "vehicleType": "car",
+    "condition": "",
+    "dateAcquired": "",
+    "price": "",
+    "tags": [],
+    "added": "2026-01-01"
   },
   {
     "id": "sample-17",
@@ -224,7 +385,17 @@ export const STARTER_CARS: Car[] = [
     "treasureHunt": "none",
     "status": "none",
     "quantity": 0,
-    "notes": "Sample entry, add your own"
+    "notes": "Sample entry, add your own",
+    "make": "Toyota",
+    "model": "Supra",
+    "modelYear": "",
+    "line": "hot-wheels",
+    "vehicleType": "car",
+    "condition": "",
+    "dateAcquired": "",
+    "price": "",
+    "tags": [],
+    "added": "2026-01-01"
   },
   {
     "id": "sample-18",
@@ -237,7 +408,17 @@ export const STARTER_CARS: Car[] = [
     "treasureHunt": "none",
     "status": "none",
     "quantity": 0,
-    "notes": "Sample entry, add your own"
+    "notes": "Sample entry, add your own",
+    "make": "Chevrolet",
+    "model": "Corvette Stingray",
+    "modelYear": "",
+    "line": "hot-wheels",
+    "vehicleType": "car",
+    "condition": "",
+    "dateAcquired": "",
+    "price": "",
+    "tags": [],
+    "added": "2026-01-01"
   },
   {
     "id": "sample-19",
@@ -250,7 +431,17 @@ export const STARTER_CARS: Car[] = [
     "treasureHunt": "none",
     "status": "none",
     "quantity": 0,
-    "notes": "Sample entry, add your own"
+    "notes": "Sample entry, add your own",
+    "make": "Fiat",
+    "model": "500",
+    "modelYear": "",
+    "line": "hot-wheels",
+    "vehicleType": "car",
+    "condition": "",
+    "dateAcquired": "",
+    "price": "",
+    "tags": [],
+    "added": "2026-01-01"
   },
   {
     "id": "sample-20",
@@ -263,6 +454,18 @@ export const STARTER_CARS: Car[] = [
     "treasureHunt": "none",
     "status": "none",
     "quantity": 0,
-    "notes": "Sample entry, add your own"
+    "notes": "Sample entry, add your own",
+    "make": "Dodge",
+    "model": "Charger",
+    "modelYear": "",
+    "line": "hot-wheels",
+    "vehicleType": "car",
+    "condition": "",
+    "dateAcquired": "",
+    "price": "",
+    "tags": [],
+    "added": "2026-01-01"
   }
 ];
+
+export const STARTER_CARS: Car[] = RAW.map((c) => makeCar(c));

@@ -47,6 +47,50 @@ for (const scheme of ['dark', 'light']) {
     await shot(page, 'labels');
     await page.getByRole('tab', { name: 'Wishlist' }).click();
     await shot(page, 'wishlist');
+
+    // Group the library by make.
+    await page.getByRole('tab', { name: 'Library' }).click();
+    await page.getByTestId('group-make').click();
+    await shot(page, 'library-by-make');
+
+    // A manual collection made by ticking cars.
+    await page.getByTestId('group-series').click();
+    await page.getByTestId('select-toggle').click();
+    for (const n of ['Mazda RX-7', 'Toyota Supra', 'Honda Civic Si']) await page.getByRole('checkbox', { name: new RegExp(`^${n}`) }).click();
+    await page.getByTestId('new-col-name').fill('Japanese Cars');
+    await shot(page, 'library-select');
+    await page.getByTestId('create-from-selection').click();
+    await page.getByRole('tab', { name: 'Collections' }).click();
+    await shot(page, 'collections');
+    await page.getByRole('button', { name: 'Open Japanese Cars' }).click();
+    await shot(page, 'collection-manual');
+    await page.getByRole('button', { name: 'Back' }).click();
+
+    // An automatic collection from a suggestion, and the rule form.
+    await page.getByRole('button', { name: 'Create A Chevrolet Collection' }).click();
+    await shot(page, 'collection-auto');
+    await page.getByRole('button', { name: 'Back' }).click();
+    await page.getByTestId('new-collection').click();
+    await page.getByTestId('col-name').fill('1980s Silver Cars');
+    await page.getByTestId('kind-auto').click();
+    await page.getByTestId('rule-0-value').fill('Silver');
+    await page.getByTestId('add-rule').click();
+    await page.getByTestId('rule-1-modelYear').click();
+    await page.getByTestId('rule-1-between').click();
+    await page.getByTestId('rule-1-value').fill('1980');
+    await page.getByTestId('rule-1-value2').fill('1989');
+    await shot(page, 'collection-rules');
+
+    // Paste A Lens Answer.
+    await page.getByRole('button', { name: 'Cancel' }).click();
+    await page.getByRole('tab', { name: 'Library' }).click();
+    await page.getByRole('button', { name: 'Add A Car' }).last().click();
+    await page.getByTestId('lens-toggle').click();
+    await page.getByTestId('lens-text').fill('silver 1989 Toyota Corolla');
+    await page.getByTestId('lens-read').click();
+    await shot(page, 'lens-guess');
+    await page.getByTestId('lens-use').click();
+    await shot(page, 'add-more-details');
   }
   await page.context().close();
 }

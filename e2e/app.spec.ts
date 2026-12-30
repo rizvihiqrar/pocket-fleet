@@ -64,6 +64,8 @@ test.describe('add car', () => {
     await expect(page.getByLabel('Photo of this car')).toBeVisible();
     await page.getByTestId('f-name').fill('Test Racer');
     await page.getByTestId('f-series').fill('My Series');
+    await expect(page.getByTestId('f-year')).toHaveCount(0); // collapsed until More Details
+    await page.getByRole('button', { name: 'More Details' }).click();
     await page.getByTestId('f-year').fill('2025');
     await page.getByTestId('f-toy').fill('abc12');
     await page.getByRole('button', { name: 'Super TH' }).click();
@@ -79,6 +81,7 @@ test.describe('add car', () => {
     // The next add starts with the last series and year.
     await page.getByRole('button', { name: 'Add A Car' }).first().click();
     await expect(page.getByTestId('f-series')).toHaveValue('My Series');
+    await page.getByRole('button', { name: 'More Details' }).click();
     await expect(page.getByTestId('f-year')).toHaveValue('2025');
   });
 
@@ -147,10 +150,10 @@ test.describe('wishlist, labels, backup', () => {
     const download = page.waitForEvent('download');
     await page.getByTestId('export-csv').click();
     const dl = await download;
-    expect(dl.suggestedFilename()).toBe('hot-wheels-keeper.csv');
+    expect(dl.suggestedFilename()).toBe('pocket-fleet.csv');
     const path = await dl.path();
     const csv = readFileSync(path!, 'utf8');
-    expect(csv.split('\r\n')[0]).toBe('id,name,series,year,toyNumber,barcode,colour,treasureHunt,status,quantity,notes');
+    expect(csv.split('\r\n')[0]).toBe('id,name,series,year,toyNumber,barcode,colour,treasureHunt,status,quantity,notes,make,model,modelYear,line,vehicleType,condition,dateAcquired,price,tags,dateAdded,collections');
     expect(csv).toContain('sample-01,Twin Mill');
     expect(csv.trim().split('\r\n')).toHaveLength(21);
     // Import into a fresh browser state: ids come back.
@@ -183,6 +186,9 @@ test.describe('accessibility', () => {
     ['wishlist', async (p) => { await p.getByRole('tab', { name: 'Wishlist' }).click(); }],
     ['more', async (p) => { await p.getByRole('tab', { name: 'More' }).click(); }],
     ['add car', async (p) => { await p.getByRole('button', { name: 'Add A Car' }).first().click(); }],
+    ['add car, more details and lens', async (p) => { await p.getByRole('button', { name: 'Add A Car' }).first().click(); await p.getByRole('button', { name: 'More Details' }).click(); await p.getByTestId('lens-toggle').click(); await p.getByTestId('lens-text').fill('silver 1989 Toyota Corolla'); await p.getByTestId('lens-read').click(); await expect(p.getByTestId('lens-guess')).toBeVisible(); }],
+    ['collections', async (p) => { await p.getByRole('button', { name: 'Add Sample Entries' }).click(); await p.getByRole('tab', { name: 'Collections' }).click(); await expect(p.getByTestId('suggestion-create').first()).toBeVisible(); }],
+    ['new collection form', async (p) => { await p.getByRole('tab', { name: 'Collections' }).click(); await p.getByTestId('new-collection').click(); await p.getByTestId('kind-auto').click(); }],
   ];
   for (const scheme of ['dark', 'light'] as const) {
     for (const [name, go] of screens) {

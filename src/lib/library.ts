@@ -1,8 +1,25 @@
 // Pure collection logic: no storage, no camera. Everything here is unit tested.
-import type { Car, Status, TreasureHunt, Verdict } from './types';
+import type { Car, Condition, Line, Status, TreasureHunt, Verdict, VehicleType } from './types';
 
 export const STATUSES: Status[] = ['owned', 'wishlist', 'none'];
 export const TH_FLAGS: TreasureHunt[] = ['none', 'th', 'sth'];
+export const LINES: { key: Line; label: string }[] = [{ key: 'Hot Wheels', label: 'Hot Wheels' }, { key: 'Matchbox', label: 'Matchbox' }, { key: 'Other', label: 'Other' }];
+export const VEHICLE_TYPES: { key: VehicleType; label: string }[] = [{ key: 'car', label: 'Car' }, { key: 'truck', label: 'Truck' }, { key: 'van', label: 'Van' }, { key: 'bike', label: 'Bike' }, { key: 'other', label: 'Other' }];
+export const CONDITIONS: { key: Condition; label: string }[] = [{ key: 'carded', label: 'Carded' }, { key: 'opened', label: 'Opened' }, { key: 'loose', label: 'Loose' }, { key: 'damaged', label: 'Damaged' }];
+
+export const today = (): string => new Date().toISOString().slice(0, 10);
+// Case does not matter on the way in; the stored value is the list's own spelling. Anything else gets the fallback.
+const pick = <T extends string>(v: unknown, list: { key: T }[], fallback: T | ''): T | '' => {
+  const s = String(v ?? '').trim().toLowerCase().replace(/-/g, ' ');
+  return list.find((x) => x.key.toLowerCase() === s)?.key ?? fallback;
+};
+export const labelOf = (list: { key: string; label: string }[], key: string): string => list.find((x) => x.key === key)?.label ?? '';
+
+// Tags are free words. Stored as a list, written to CSV as "a; b; c".
+export function parseTags(v: unknown): string[] {
+  const raw = Array.isArray(v) ? v : String(v ?? '').split(/[;,]/);
+  return [...new Set(raw.map((t) => String(t).trim()).filter(Boolean))];
+}
 
 export function newId(): string {
   const bytes = new Uint8Array(5);
@@ -25,6 +42,16 @@ export function makeCar(fields: Partial<Record<keyof Car, unknown>> = {}): Car {
     status,
     quantity: Number.isFinite(qty) && qty >= 0 ? qty : status === 'owned' ? 1 : 0,
     notes: String(fields.notes ?? '').trim(),
+    make: String(fields.make ?? '').trim(),
+    model: String(fields.model ?? '').trim(),
+    modelYear: String(fields.modelYear ?? '').trim(),
+    line: pick(fields.line, LINES, 'Hot Wheels') as Line,
+    vehicleType: pick(fields.vehicleType, VEHICLE_TYPES, 'car') as VehicleType,
+    condition: pick(fields.condition, CONDITIONS, '') as Condition | '',
+    dateAcquired: String(fields.dateAcquired ?? '').trim(),
+    price: String(fields.price ?? '').trim(),
+    tags: parseTags(fields.tags),
+    dateAdded: String(fields.dateAdded ?? '').trim() || today(),
   };
 }
 
@@ -93,7 +120,7 @@ export function applyFilter(cars: Car[], filter: Filter): Car[] {
 export function searchCars(cars: Car[], query: string): Car[] {
   const q = query.trim().toLowerCase();
   if (!q) return cars;
-  return cars.filter((c) => [c.name, c.series, c.toyNumber, c.colour, c.barcode, c.year].join(' ').toLowerCase().includes(q));
+  return cars.filter((c) => [c.name, c.series, c.toyNumber, c.colour, c.barcode, c.year, c.make, c.model, c.modelYear, c.tags.join(' ')].join(' ').toLowerCase().includes(q));
 }
 
 // The shop-trip answer. Colour is never the only signal: every verdict has an icon and words.
@@ -111,7 +138,7 @@ export function markOwned(car: Car, add = 1): Car {
 // Plain text for the shopping list, ready to share before a store trip.
 export function shoppingListText(cars: Car[]): string {
   const wish = cars.filter((c) => c.status === 'wishlist');
-  const lines: string[] = ['Hot Wheels Shopping List', ''];
+  const lines: string[] = ['Pocket Fleet Shopping List', ''];
   if (wish.length) {
     lines.push('Wishlist');
     for (const c of wish) lines.push(`- ${c.name}${c.toyNumber ? ' (' + c.toyNumber + ')' : ''}${c.series ? ', ' + c.series : ''}`);

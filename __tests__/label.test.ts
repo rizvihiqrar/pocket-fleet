@@ -7,7 +7,7 @@ describe('qr label ids', () => {
     expect(labelPayload('c0a1b2').startsWith('hwk:c0a1b2.')).toBe(true);
     expect(parseLabel(labelPayload('c0a1b2'))).toEqual({ ok: true, id: 'c0a1b2' });
   });
-  it('known value never changes (compatible with the web keeper)', () => {
+  it('known value never changes (compatible with the web version)', () => {
     expect(labelPayload('sample-01')).toMatch(/^hwk:sample-01\.[0-9a-z]{2}$/);
     expect(labelPayload('abc')).toBe('hwk:abc.' + labelPayload('abc').slice(-2));
   });

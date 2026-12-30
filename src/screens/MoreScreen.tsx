@@ -13,7 +13,7 @@ export function MoreScreen({ nav }: { nav: Nav }) {
       <Button label="Backup" kind="secondary" onPress={() => nav.go({ name: 'backup' })} />
       <Title level={2}>About</Title>
       <Body dim>{CATALOGUE_NOTE}</Body>
-      <Body dim>Not affiliated with Mattel. Hot Wheels is a trademark of its owner. Everything you add stays on this device. Reading text from a card (OCR) is not in this version.</Body>
+      <Body dim>Works with Hot Wheels, Matchbox and other 1:64 die-cast brands. Not affiliated with Mattel; Hot Wheels is a trademark of its owner. Everything you add stays on this device. Reading text from a card (OCR) is not in this version.</Body>
     </ScrollView>
   );
 }

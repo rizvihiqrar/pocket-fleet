@@ -1,0 +1,5 @@
+id,name,series,year,toyNumber,barcode,colour,treasureHunt,status,quantity,notes,make,model,modelYear,line,vehicleType,condition,dateAcquired,price,tags,dateAdded,collections
+wa1,Silver Corolla,"Mainline, 2024",2024,HCT05,,Silver,none,owned,2,"He said ""nice""",Toyota,Corolla,1989,Hot Wheels,car,loose,2026-02-03,3.50,jdm; daily driver,2026-02-04,Garage
+wa2,Red Mustang,,,,,Red,none,wishlist,0,,Ford,Mustang,1968,Matchbox,car,,,,,2026-03-01,
+wa3,Blue Pickup,,,,,Blue,sth,owned,1,,Ford,F-150,1995,Hot Wheels,truck,carded,,,,2026-03-02,Garage
+wa4,Mystery,,,,,,none,none,0,,,,,Hot Wheels,car,,,,,2026-03-03,

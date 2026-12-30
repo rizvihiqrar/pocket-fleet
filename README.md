@@ -1,8 +1,8 @@
-[![Hot Wheels Keeper banner: scan a car, know if you already own it](docs/assets/banner.svg)](docs/assets/banner.svg)
+[![Pocket Fleet banner: a diecast collection keeper](docs/assets/banner.svg)](docs/assets/banner.svg)
 
-# Hot Wheels Keeper
+# Pocket Fleet: A Diecast Collection Keeper
 
-A phone-first collection keeper for die-cast cars. Point the camera at a small QR label you stuck on a car, and it tells you at once whether you own it, so you do not buy a duplicate. It keeps your library, wishlist and shopping list, prints QR labels, and backs up to a CSV file. It is built on Expo (React Native), runs free inside Expo Go on an Android phone and an iPhone, needs no paid developer account, and keeps everything on your device.
+A phone-first keeper for die-cast cars. It works with Hot Wheels, Matchbox and other 1:64 brands. Point the camera at a small Pocket Fleet QR label you stuck on a car, and it tells you at once whether you own it, so you do not buy a duplicate. Describe each car by its real make, model, year and colour (a silver 1989 Toyota Corolla), then sort the shelf your own way: by hand-picked collections, by automatic rules, or by grouping the whole library. It prints QR labels, keeps a wishlist and shopping list, and backs up to CSV. Built on Expo (React Native), it runs free inside Expo Go on an Android phone and an iPhone, needs no paid developer account, and keeps everything on your device.
 
 **[Technical guide →](TECHNICAL.md)**
 
@@ -46,7 +46,7 @@ If the phone cannot find the computer, run `npx expo start --tunnel` instead (it
 
 The same app also builds as a website you can host free and install like an app. This route needs no computer once it is hosted.
 
-1. Build it: `EXPO_BASE_URL=/hot-wheels-app npx expo export --platform web` (the folder name after the slash is your GitHub repo name).
+1. Build it: `EXPO_BASE_URL=/pocket-fleet npx expo export --platform web` (the folder name after the slash is your GitHub repo name).
 2. Host the `dist` folder on GitHub Pages. The workflow in `.github/workflows/ci.yml` does this by itself once the folder is a GitHub repo with Pages turned on.
 3. On the iPhone, open the page in **Safari** (it must be Safari).
 4. Tap the **Share** button, then **Add to Home Screen**, then **Add**.
@@ -56,20 +56,48 @@ The hosted version works offline after the first visit and stores your library i
 
 ## At A Glance
 
-- Live scanner: a Keeper QR label locks on and shows **Not Owned**, **Already Owned x2** or **On Wishlist**.
-- Every verdict has an icon and words, never colour alone, and a haptic buzz on a match.
-- Package barcodes are looked up in your library, and an unknown one offers **Add This Car**.
-- Unsure is said out loud: **Not Sure**, with suggestions. It never guesses silently.
-- Library by series with completion rings, filters (Have, Wishlist, Duplicates, TH, STH, Missing) and search.
-- Add a car in a few taps: take a photo, fill a few fields, with the last series and year already filled in.
-- Wishlist and a shopping list you can share as text before a store trip.
-- QR labels you can print or share as a sheet, by car, by series or all.
-- Stats: totals, by year, most duplicated, treasure hunts found.
-- Backup and restore with CSV; the id column keeps printed labels working.
-- Works fully offline. Nothing leaves the phone.
-- Light and dark follow the phone, 44-point touch targets, screen-reader labels on everything.
+- Live scanner: a Pocket Fleet QR label locks on and shows **Not Owned**, **Already Owned x2** or **On Wishlist**, with an icon and words, never colour alone, and a haptic buzz on a match.
+- Package barcodes are looked up in your library, and an unknown one offers **Add This Car**. Unsure is said out loud: **Not Sure**. It never guesses silently.
+- Each car has colour, make, model, model year, line (Hot Wheels, Matchbox, other), vehicle type, condition, date acquired, optional price and tags, plus series, release year, toy number and TH/STH.
+- Add a car quickly: only the name is required, and everything else sits under **More Details** with smart defaults.
+- **Paste A Lens Answer**: open Google Lens, paste its title ("silver 1989 Toyota Corolla"), and the app fills colour, year, make and model for you to confirm.
+- **Collections**: make your own ("Japanese Cars"), or set rules ("make is Toyota and model year 1980 to 1989", all rules or any rule) and matching cars join by themselves.
+- Smart suggestions: after three cars share a make, colour or model year, it offers "Create A Toyota Collection" once.
+- Group the whole library by series, colour, make, model, model year, line, vehicle type, condition or date added, sort it, and combine that with the Have, Wishlist, Duplicates, TH, STH and Missing filters.
+- Completion rings by series, search, wishlist and a shopping list you can share as text.
+- QR labels you can print or share as a sheet, by car, by series or all. Stats by year, most duplicated and treasure hunts.
+- Backup and restore: a CSV for the cars (with each car's collection names) and one full JSON backup with collections, rules and dismissed suggestions. It uses the same data format as the web version, so backups swap between the two. Old CSV files still import.
+- Works fully offline. Nothing leaves the phone. Light and dark follow the phone, 44-point touch targets, screen-reader labels on everything.
 
 ## Screens
+
+[![Collections tab with suggestions](docs/assets/collections.png)](docs/assets/collections.png)
+
+*Collections: a suggestion appears once three cars share a make, and your own collections show completion rings.*
+
+[![Automatic collection rules](docs/assets/collection-rules.png)](docs/assets/collection-rules.png)
+
+*An automatic collection from rules: silver cars with a model year from 1980 to 1989. New matching cars join by themselves.*
+
+[![Manual collection](docs/assets/collection-manual.png)](docs/assets/collection-manual.png)
+
+*A manual collection: the cars you ticked, a car can be in many collections.*
+
+[![Selecting cars in the library](docs/assets/library-select.png)](docs/assets/library-select.png)
+
+*Select Cars in the library, then add them to a collection or start a new one.*
+
+[![Library grouped by make](docs/assets/library-by-make.png)](docs/assets/library-by-make.png)
+
+*Group the library by make (or colour, model, year, line, type, condition, date added).*
+
+[![Paste a Lens answer](docs/assets/lens-guess.png)](docs/assets/lens-guess.png)
+
+*Paste A Lens Answer: the app shows its guess and fills the form only when you press Use These.*
+
+[![More details on Add Car](docs/assets/add-more-details.png)](docs/assets/add-more-details.png)
+
+*Add Car after using the guess. Only the name is required; the rest is under More Details.*
 
 [![A car you already own](docs/assets/scan-owned.png)](docs/assets/scan-owned.png)
 
@@ -99,6 +127,7 @@ The hosted version works offline after the first visit and stores your library i
 
 - **No text reading from a card (OCR) in this version.** It is not available inside Expo Go. Use the "type the toy number or name" box instead. See the technical guide for the later plan.
 - **Not tested on a real phone yet.** It was built and tested with unit tests, component tests with a mocked camera, and browser tests of the web build. The camera scanner and haptics need a phone check (steps are in the technical guide).
+- **No Google Lens connection.** Lens has no public interface a phone app can call. The app opens Lens for you and reads the title you paste; it cannot read the photo itself.
 - Many loose cars have no barcode, and a card barcode is the same for every car in a case. The QR labels from this app are the reliable way to recognise a car.
 - The starter catalogue is about 20 built-in sample entries with real model names but illustrative series, toy numbers and years. Add your own.
 

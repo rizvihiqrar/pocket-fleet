@@ -1,0 +1,139 @@
+{
+  "format": "garage-shelf-backup",
+  "version": 1,
+  "exportedAt": "2026-12-30T12:00:00.000Z",
+  "cars": [
+    {
+      "id": "wa1",
+      "name": "Silver Corolla",
+      "series": "Mainline, 2024",
+      "year": "2024",
+      "toyNumber": "HCT05",
+      "barcode": "",
+      "colour": "Silver",
+      "treasureHunt": "none",
+      "status": "owned",
+      "quantity": 2,
+      "notes": "He said \"nice\"",
+      "make": "Toyota",
+      "model": "Corolla",
+      "modelYear": "1989",
+      "line": "Hot Wheels",
+      "vehicleType": "car",
+      "condition": "loose",
+      "dateAcquired": "2026-02-03",
+      "price": "3.50",
+      "tags": [
+        "jdm",
+        "daily driver"
+      ],
+      "dateAdded": "2026-02-04"
+    },
+    {
+      "id": "wa2",
+      "name": "Red Mustang",
+      "series": "",
+      "year": "",
+      "toyNumber": "",
+      "barcode": "",
+      "colour": "Red",
+      "treasureHunt": "none",
+      "status": "wishlist",
+      "quantity": 0,
+      "notes": "",
+      "make": "Ford",
+      "model": "Mustang",
+      "modelYear": "1968",
+      "line": "Matchbox",
+      "vehicleType": "car",
+      "condition": "",
+      "dateAcquired": "",
+      "price": "",
+      "tags": [],
+      "dateAdded": "2026-03-01"
+    },
+    {
+      "id": "wa3",
+      "name": "Blue Pickup",
+      "series": "",
+      "year": "",
+      "toyNumber": "",
+      "barcode": "",
+      "colour": "Blue",
+      "treasureHunt": "sth",
+      "status": "owned",
+      "quantity": 1,
+      "notes": "",
+      "make": "Ford",
+      "model": "F-150",
+      "modelYear": "1995",
+      "line": "Hot Wheels",
+      "vehicleType": "truck",
+      "condition": "carded",
+      "dateAcquired": "",
+      "price": "",
+      "tags": [],
+      "dateAdded": "2026-03-02"
+    },
+    {
+      "id": "wa4",
+      "name": "Mystery",
+      "series": "",
+      "year": "",
+      "toyNumber": "",
+      "barcode": "",
+      "colour": "",
+      "treasureHunt": "none",
+      "status": "none",
+      "quantity": 0,
+      "notes": "",
+      "make": "",
+      "model": "",
+      "modelYear": "",
+      "line": "Hot Wheels",
+      "vehicleType": "car",
+      "condition": "",
+      "dateAcquired": "",
+      "price": "",
+      "tags": [],
+      "dateAdded": "2026-03-03"
+    }
+  ],
+  "collections": [
+    {
+      "id": "colw1",
+      "name": "Garage",
+      "kind": "manual",
+      "carIds": [
+        "wa1",
+        "wa3"
+      ],
+      "rules": [],
+      "match": "all"
+    },
+    {
+      "id": "colw2",
+      "name": "Old Fords",
+      "kind": "auto",
+      "carIds": [],
+      "rules": [
+        {
+          "field": "make",
+          "op": "is",
+          "value": "Ford",
+          "value2": ""
+        },
+        {
+          "field": "modelYear",
+          "op": "between",
+          "value": "1980",
+          "value2": "1989"
+        }
+      ],
+      "match": "any"
+    }
+  ],
+  "dismissedSuggestions": [
+    "colour:silver"
+  ]
+}

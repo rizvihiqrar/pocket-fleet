@@ -39,5 +39,5 @@ export async function shareText(message: string): Promise<'shared' | 'copied'> {
 export async function printOrShareHtml(html: string): Promise<void> {
   if (Platform.OS === 'web') { await Print.printAsync({ html }); return; }
   const { uri } = await Print.printToFileAsync({ html });
-  await Sharing.shareAsync(uri, { mimeType: 'application/pdf', dialogTitle: 'Hot Wheels Labels', UTI: 'com.adobe.pdf' });
+  await Sharing.shareAsync(uri, { mimeType: 'application/pdf', dialogTitle: 'Pocket Fleet Labels', UTI: 'com.adobe.pdf' });
 }

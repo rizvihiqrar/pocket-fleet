@@ -39,7 +39,7 @@ export function CameraScanner({ onCode, frameTone = 'none', active }: Props) {
       />
       <View pointerEvents="none" style={{ position: 'absolute', top: 30, bottom: 30, left: 40, right: 40, borderColor: colour, borderWidth: 4, borderRadius: 18 }} />
       <Text pointerEvents="none" style={{ position: 'absolute', bottom: 6, alignSelf: 'center', color: '#fff', fontFamily: FONT, fontSize: 13, textShadowColor: '#000', textShadowRadius: 4 }}>
-        Point at a Keeper QR label or a barcode
+        Point at a Pocket Fleet label or a barcode
       </Text>
     </View>
   );

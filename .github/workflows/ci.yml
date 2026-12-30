@@ -1,6 +1,6 @@
 # Ready for when this folder becomes a repo. Jest, a typecheck, the web export, then Playwright
 # (chromium and firefox) against the export. Pages deploy runs only on main.
-name: CI
+name: Pocket Fleet CI
 on:
   push:
     branches: [main]
@@ -30,7 +30,7 @@ jobs:
       - run: npm ci
       - run: npx expo export --platform web
         env:
-          EXPO_BASE_URL: /hot-wheels-app
+          EXPO_BASE_URL: /pocket-fleet
       - name: Serve the export at its base path for the browser tests
         run: |
           # The tests open the app at /, so build a second copy without a base path.
