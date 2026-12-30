@@ -260,7 +260,7 @@ test.describe('backup keeps the new fields and the collections', () => {
     expect(dl.suggestedFilename()).toBe('pocket-fleet-backup.json');
     const backup = readFileSync((await dl.path())!, 'utf8');
     const parsed = JSON.parse(backup);
-    expect(parsed).toMatchObject({ format: 'garage-shelf-backup', version: 1 });
+    expect(parsed).toMatchObject({ format: 'pocket-fleet-backup', version: 1 });
     expect(parsed.cars).toHaveLength(20);
     expect(parsed.collections.map((c: { name: string }) => c.name)).toEqual(['Chevrolet Cars', 'Mine']);
     expect(parsed.collections[0]).toMatchObject({ kind: 'auto', match: 'all', rules: [{ field: 'make', op: 'is', value: 'Chevrolet', value2: '' }] });

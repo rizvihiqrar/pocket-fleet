@@ -5,7 +5,7 @@ import { makeCar } from './library';
 import { makeCollection, type Collection } from './collections';
 import type { Car } from './types';
 
-export const BACKUP_FORMAT = 'garage-shelf-backup';
+export const BACKUP_FORMAT = 'pocket-fleet-backup';
 
 export function toBackup(cars: Car[], collections: Collection[], dismissed: string[] = [], now = new Date()): string {
   return JSON.stringify({ format: BACKUP_FORMAT, version: 1, exportedAt: now.toISOString(), cars, collections, dismissedSuggestions: dismissed }, null, 2);
