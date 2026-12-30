@@ -13,5 +13,5 @@ export default defineConfig({
     { name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 390, height: 844 } } },
     { name: 'firefox', use: { ...devices['Desktop Firefox'], viewport: { width: 390, height: 844 } } },
   ],
-  webServer: { command: `node scripts/serve.mjs ${PORT}`, url: `http://localhost:${PORT}`, reuseExistingServer: !process.env.CI },
+  webServer: { command: `node scripts/serve.mjs ${PORT} ${process.env.E2E_DIST || 'dist'}`, url: `http://localhost:${PORT}`, reuseExistingServer: !process.env.CI },
 });
