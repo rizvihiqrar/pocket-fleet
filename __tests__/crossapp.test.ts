@@ -25,9 +25,28 @@ describe('files from the web app', () => {
     expect(cols[0]).toMatchObject({ name: 'Garage', kind: 'manual', carIds: ['wa1', 'wa3'] });
   });
 
-  it('writes the same CSV back, byte for byte', () => {
-    const { cars, memberships } = fromCsv(csv);
-    expect(toCsv(cars, membershipsByCar(applyCsvMemberships([], memberships)))).toBe(csv);
+  // Decision: the CSV writer always ends lines with CRLF (RFC 4180, the same as the web app). The fixtures are
+  // marked -text in .gitattributes so git keeps them as committed, and these tests do not depend on how the
+  // checkout converted line endings: the fixture is run through both LF and CRLF forms.
+  const lf = csv.replace(/\r\n/g, '\n');
+  const crlf = lf.replace(/\n/g, '\r\n');
+  const writeBack = (text: string) => { const { cars, memberships } = fromCsv(text); return toCsv(cars, membershipsByCar(applyCsvMemberships([], memberships))); };
+
+  it('writes the same CSV back, whatever line endings the fixture was checked out with', () => {
+    expect(writeBack(crlf)).toBe(crlf);
+    expect(writeBack(lf)).toBe(crlf); // reading LF is fine; the writer always writes CRLF
+    expect(writeBack(csv)).toBe(crlf);
+  });
+
+  it('the CSV writer always ends lines with CRLF, never a bare LF', () => {
+    const out = writeBack(lf);
+    expect(out.endsWith('\r\n')).toBe(true);
+    expect(out.replace(/\r\n/g, '')).not.toMatch(/\n/);
+  });
+
+  it('the fixture files are kept byte for byte by git (.gitattributes)', () => {
+    const attrs = readFileSync(join(__dirname, '..', '.gitattributes'), 'utf8');
+    expect(attrs).toMatch(/__tests__\/fixtures\/\*\s+-text/);
   });
 
   it('imports the web JSON backup: cars, manual members, rules, match mode, dismissed suggestions', () => {

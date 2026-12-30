@@ -1,0 +1,4 @@
+# Fixtures are compared byte for byte, so git must never change their line endings.
+__tests__/fixtures/* -text
+# Everything else: LF in the repo.
+* text=auto eol=lf
