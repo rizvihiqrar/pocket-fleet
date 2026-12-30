@@ -195,6 +195,9 @@ test.describe('accessibility', () => {
       test(`axe clean: ${name} (${scheme})`, async ({ page }) => {
         await page.emulateMedia({ colorScheme: scheme });
         await page.goto('/');
+        // The app renders nothing until its font and storage have loaded. Wait for the screen, or axe can scan an empty page.
+        await expect(page.getByRole('tab', { name: 'Library' })).toBeVisible();
+        await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
         await go(page);
         await page.waitForTimeout(300);
         const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice']).analyze();
