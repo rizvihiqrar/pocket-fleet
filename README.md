@@ -6,6 +6,8 @@ A phone-first keeper for die-cast cars. It works with Hot Wheels, Matchbox and o
 
 **[Technical guide →](TECHNICAL.md)**
 
+This is the Expo (React Native) version. Its sibling, [pocket-fleet-web](https://github.com/rizvihiqrar/pocket-fleet-web), is the web app you can host and install from Safari.
+
 [![Library, dark](docs/assets/library-dark.png)](docs/assets/library-dark.png)
 
 *The library: cars grouped by series, each series with a completion ring and a plain "3 of 5" count.*
@@ -44,15 +46,13 @@ If the phone cannot find the computer, run `npx expo start --tunnel` instead (it
 
 ## Put It On Your iPhone Home Screen
 
-The same app also builds as a website you can host free and install like an app. This route needs no computer once it is hosted.
+The web version of Pocket Fleet is a sibling project, [pocket-fleet-web](https://github.com/rizvihiqrar/pocket-fleet-web). It is hosted free at https://rizvihiqrar.github.io/pocket-fleet-web/ (the link works once its first deploy is live). You can put it on your home screen like an app, with no computer and no Expo Go.
 
-1. Build it: `EXPO_BASE_URL=/pocket-fleet npx expo export --platform web` (the folder name after the slash is your GitHub repo name).
-2. Host the `dist` folder on GitHub Pages. The workflow in `.github/workflows/ci.yml` does this by itself once the folder is a GitHub repo with Pages turned on.
-3. On the iPhone, open the page in **Safari** (it must be Safari).
-4. Tap the **Share** button, then **Add to Home Screen**, then **Add**.
-5. Open it from the new icon. Allow the camera when asked.
+1. On the iPhone, open the web page in **Safari** (it must be Safari).
+2. Tap the **Share** button, then **Add to Home Screen**, then **Add**.
+3. Open it from the new icon. Allow the camera when asked.
 
-The hosted version works offline after the first visit and stores your library in that browser. The Expo Go version and the home-screen version keep separate libraries, so use Backup (export and import a CSV) to move between them.
+The web version and this Expo Go version store data in different places, so use Backup to move between them. Both use the same data format, so a full backup (JSON) from one opens in the other.
 
 ## At A Glance
 
@@ -137,7 +137,7 @@ The hosted version works offline after the first visit and stores your library i
 npm install
 npm run typecheck
 npm test
-npx expo export --platform web && npm run test:e2e
+npx expo export --platform web && npm run test:e2e   # browser tests of the web export
 ```
 
 ## License

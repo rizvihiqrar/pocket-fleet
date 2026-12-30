@@ -2,6 +2,8 @@
 
 [← Back to overview](README.md)
 
+The web sibling of this app is [pocket-fleet-web](https://github.com/rizvihiqrar/pocket-fleet-web); both share one data format.
+
 ## Contents
 
 1. [Architecture](#architecture)
@@ -167,7 +169,7 @@ Deliberate breaks, each put back once: label check ignored, duplicate rule `> 1`
 
 ## CI and hosting
 
-`.github/workflows/ci.yml` (named Pocket Fleet CI) runs typecheck and jest, exports the web build, runs Playwright on chromium and firefox, and on `main` deploys `dist` to GitHub Pages with `EXPO_BASE_URL` set to `/pocket-fleet`. It has not run yet because this folder is not a GitHub repo. The tests use a second export without a base path.
+`.github/workflows/ci.yml` (named Pocket Fleet CI) has two jobs. `unit` runs typecheck and jest. `build` exports the Android and iOS bundles (so a break that would stop Expo Go loading it is caught), exports the web build, and runs Playwright on chromium and firefox against it. This repo does not deploy anything: the only hosted demo is the sibling web app, [pocket-fleet-web](https://github.com/rizvihiqrar/pocket-fleet-web). `EXPO_BASE_URL` is still read by `app.config.js` if you want to host the web export under a sub-path yourself.
 
 ## Trying it on a real phone
 
@@ -189,7 +191,7 @@ Look for: the camera preview staying sharp, labels scanning from about 15 cm, an
 
 - **No OCR in v1.** On-device text reading (ML Kit) is not in Expo Go. It needs a custom development build: free on Android, but on an iPhone it needs a Mac with Xcode. Later phase: add a custom dev build with a text recogniser, feed the text into the same `matchText` rules, and keep the same "never guess silently" behaviour.
 - Expo Go ties you to the SDK version of the Expo Go app in the store. If it is newer or older than this project, run `npx expo install --fix`.
-- The web build's camera needs HTTPS (GitHub Pages is) and a recent browser. Haptics do nothing on the web.
+- The web build's camera needs HTTPS (the hosted web version is) and a recent browser. Haptics do nothing on the web.
 - AsyncStorage on the web is the browser's local storage: clearing site data deletes the library, so export a CSV.
 - No sync between devices; CSV is the bridge.
 
