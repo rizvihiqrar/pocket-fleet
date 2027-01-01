@@ -1,8 +1,8 @@
-[![Pocket Fleet banner: a diecast collection keeper](docs/assets/banner.svg)](docs/assets/banner.svg)
+[![Pocket Fleet banner: an unofficial Hot Wheels collection keeper](docs/assets/banner.svg)](docs/assets/banner.svg)
 
-# Pocket Fleet: A Diecast Collection Keeper
+# Pocket Fleet: A Hot Wheels Collection Keeper (Unofficial)
 
-A phone-first keeper for die-cast cars. It works with Hot Wheels, Matchbox and other 1:64 brands. Point the camera at a small Pocket Fleet QR label you stuck on a car, and it tells you at once whether you own it, so you do not buy a duplicate. Describe each car by its real make, model, year and colour (a silver 1989 Toyota Corolla), then sort the shelf your own way: by hand-picked collections, by automatic rules, or by grouping the whole library. It prints QR labels, keeps a wishlist and shopping list, and backs up to CSV. Built on Expo (React Native), it runs free inside Expo Go on an Android phone and an iPhone, needs no paid developer account, and keeps everything on your device.
+A phone-first, unofficial keeper for Hot Wheels cars. It works with Hot Wheels, Matchbox and other 1:64 brands. Point the camera at a small Pocket Fleet QR label you stuck on a car, and it tells you at once whether you own it, so you do not buy a duplicate. Describe each car by its real make, model, year and colour (a silver 1989 Toyota Corolla), then sort the shelf your own way: by hand-picked collections, by automatic rules, or by grouping the whole library. It prints QR labels, keeps a wishlist and shopping list, and backs up to CSV. Built on Expo (React Native), it runs free inside Expo Go on an Android phone and an iPhone, needs no paid developer account, and keeps everything on your device.
 
 **[Technical guide →](TECHNICAL.md)**
 
